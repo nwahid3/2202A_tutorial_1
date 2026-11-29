@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Course Explorer</h1>
+
+    <!-- file upload section -->
+    <section>
+        <h2>Load Courses (JSON)</h2>
+        <input type="file" id="fileInput" accept=".json">
+        <p id="errorMessage" class="error"></p>
+    </section>
+
+    <!-- filter and sort drop-downs -->
+    <section>
+        <h2>Sort and Filter</h2>
+        <div id="controls">
+            <label for="departmentFilter">Department:</label>
+            <select id="departmentFilter">
+                <option value="All">All</option>
+            </select>
+
+            <label for="levelFilter">Level:</label>
+            <select id="levelFilter">
+                <option value="All">All</option>
+            </select>
+
+            <label for="creditsFilter">Credits:</label>
+            <select id="creditsFilter">
+                <option value="All">All</option>
+            </select>
+
+            <label for="instructorFilter">Instructor:</label>
+            <select id="instructorFilter">
+                <option value="All">All</option>
+            </select>
+
+            <label for="sortSelect">Sort By:</label>
+            <select id="sortSelect">
+                <option value="none">None</option>
+                <option value="id-asc">ID (A–Z)</option>
+                <option value="id-desc">ID (Z–A)</option>
+                <option value="title-asc">Title (A–Z)</option>
+                <option value="title-desc">Title (Z–A)</option>
+                <option value="semester-asc">Semester (Earliest first)</option>
+                <option value="semester-desc">Semester (Latest first)</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- course list on the left, details on the right -->
+    <main id="content">
+        <ul id="courseList"></ul>
+        <div id="courseDetails">
+            <p>Load a file and click a course to see its details.</p>
+        </div>
+    </main>
+
+    <script src="course.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
